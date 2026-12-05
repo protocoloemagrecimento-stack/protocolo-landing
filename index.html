@@ -46,7 +46,6 @@ h1,h2,h3,p{margin:0}
 .relogio{display:inline-flex;gap:4px;font-variant-numeric:tabular-nums}
 .relogio b{background:var(--laranja);border-radius:6px;padding:2px 7px;min-width:32px;text-align:center}
 </style>
-<div class="topo" id="topo"><div class="wrap"><span id="topo-txt">🔥 Oferta de lançamento termina em</span><span class="relogio" data-relogio><b>00</b>:<b>00</b>:<b>00</b></span></div></div>
 
 <!-- ============ HERO ============ -->
 <style>
@@ -82,7 +81,7 @@ h1,h2,h3,p{margin:0}
       <h1><em>Protocolo 28 Dias:</em> desinche, perca medidas e nunca mais recomece a dieta na segunda</h1>
       <p class="sub">Um protocolo guiado, dia a dia, que junta <b>alimentação, treino e hábitos</b> em um só plano. Sem passar fome, sem shake e sem remédio: o app do protocolo mostra o que comer, quanto comer e qual treino fazer hoje — do seu tamanho e no seu bolso.</p>
       <div class="preco-hero"><s data-preco-de>De R$ 149,90</s><b data-preco-por>R$ 39,90</b><span data-preco-obs>pagamento único · acesso imediato</span></div>
-      <a class="cta pulse" href="#oferta" data-checkout>SIM, QUERO COMEÇAR HOJE <span aria-hidden="true">→</span></a>
+      <a class="cta pulse" href="#" data-checkout data-checkout-real>SIM, QUERO COMEÇAR HOJE <span aria-hidden="true">→</span></a>
       <div class="selos"><span>✅ Garantia de 7 dias</span><span>⚡ Acesso na hora</span><span>📱 iPhone, Android e PC</span></div>
     </div>
     <div class="fones" aria-label="Telas do aplicativo">
@@ -366,7 +365,7 @@ h1,h2,h3,p{margin:0}
   <div class="wrap">
     <h2 class="h2" style="text-align:center;margin-bottom:10px">Tudo o que você recebe hoje</h2><p class="lead" style="text-align:center;margin:0 auto 28px">Menos do que um único pedido de delivery para dois — e é seu para sempre.</p>
     <div class="caixa">
-      <div class="caixa-topo" id="caixa-topo">⏰ Preço de lançamento acaba em <span class="relogio" data-relogio><b>00</b>:<b>00</b>:<b>00</b></span></div>
+      <div class="caixa-topo" id="caixa-topo">⚡ Pagamento único · acesso imediato ao app</div>
       <div class="caixa-corpo">
         <ul class="inclui">
           <li><span class="ok">✓</span><div><b>Protocolo 28 Dias completo</b><small>As 4 fases, como montar o prato, como vencer a fome, os beliscos e o fim de semana</small></div></li>
@@ -379,7 +378,7 @@ h1,h2,h3,p{margin:0}
           <li><span class="ok">✓</span><div><b>Acesso imediato e pagamento único</b><small>Sem mensalidade, sem pegadinha</small></div></li>
         </ul>
         <div class="preco">
-          <span class="desc" data-desconto>73% OFF só no lançamento</span><br>
+          <span class="desc" data-desconto>73% OFF</span><br>
           <s data-preco-de>De R$ 149,90</s>
           <div class="por" data-preco-grande><sup>R$</sup>39,90</div>
           <div class="obs" data-preco-obs2>à vista no Pix ou no cartão · pagamento único</div>
@@ -447,7 +446,7 @@ h1,h2,h3,p{margin:0}
   <div class="wrap">
     <h2 class="h2">Daqui a 28 dias você vai estar onde? No mesmo lugar, ou vestindo aquela roupa que estava guardada?</h2>
     <p class="lead">Você pode continuar recomeçando toda segunda, ou seguir um plano que já vem pronto, do seu tamanho e no seu bolso. A decisão é de hoje.</p>
-    <div id="final-relogio"><div class="small" style="opacity:.75;font-size:14px">O preço de lançamento acaba em</div><div class="relogio" data-relogio><b>00</b>:<b>00</b>:<b>00</b></div></div>
+    
     <div style="height:14px"></div>
     <a class="cta pulse" href="#oferta" data-checkout>Quero começar por <span data-preco-curto>R$ 39,90</span></a>
   </div>
@@ -492,7 +491,7 @@ const CFG = {
   // Fim REAL da oferta de lançamento (horário de Brasília). Quando passar,
   // o contador some e a página passa a mostrar o preço cheio (PRECO_DE).
   // Troque o link do checkout para o preço cheio na mesma hora.
-  FIM_OFERTA: "2026-12-11T23:59:59-03:00",
+  FIM_OFERTA: "",
   // Lote de lançamento: preencha com números REAIS (vendidos vem da Cakto).
   // Deixe LOTE_TOTAL = 0 para esconder a barra.
   LOTE_TOTAL: 0,
@@ -512,7 +511,7 @@ if (CFG.META_PIXEL_ID) {
 const qs = location.search.replace(/^\?/, "");
 const link = CFG.CHECKOUT + (qs ? (CFG.CHECKOUT.includes("?") ? "&" : "?") + qs : "");
 const fim = new Date(CFG.FIM_OFERTA).getTime();
-const ativa = () => Date.now() < fim;
+const ativa = () => !CFG.FIM_OFERTA || Date.now() < fim;
 
 document.querySelectorAll("[data-checkout-real]").forEach((a) => { a.href = link; });
 document.querySelectorAll("[data-suporte]").forEach((e) => { e.textContent = CFG.SUPORTE; });
@@ -525,9 +524,8 @@ function aplicarPreco() {
   document.querySelectorAll("[data-preco-de]").forEach((e) => { e.style.display = on ? "" : "none"; e.textContent = "De R$ " + de; });
   document.querySelectorAll("[data-preco-por],[data-preco-curto]").forEach((e) => { e.textContent = "R$ " + por; });
   document.querySelectorAll("[data-preco-grande]").forEach((e) => { e.innerHTML = "<sup>R$</sup>" + por; });
-  document.querySelectorAll("[data-desconto]").forEach((e) => { e.style.display = on ? "" : "none"; e.textContent = pct + "% OFF só no lançamento"; });
+  document.querySelectorAll("[data-desconto]").forEach((e) => { e.style.display = on ? "" : "none"; e.textContent = pct + "% OFF"; });
   if (!on) {
-    document.getElementById("topo").style.display = "none";
     document.getElementById("caixa-topo").textContent = "Oferta de lançamento encerrada";
     const fr = document.getElementById("final-relogio"); if (fr) fr.style.display = "none";
   }
@@ -538,8 +536,9 @@ function tick() {
   if (!ativa()) { aplicarPreco(); return; }
   let s = Math.max(0, Math.floor((fim - Date.now()) / 1000));
   const d = Math.floor(s / 86400); s %= 86400;
-  const h = Math.floor(s / 3600) + d * 24, m = Math.floor((s % 3600) / 60), x = s % 60;
-  document.querySelectorAll("[data-relogio]").forEach((el) => { el.innerHTML = `<b>${pad(h)}</b>:<b>${pad(m)}</b>:<b>${pad(x)}</b>`; });
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+  const dias = d > 0 ? `<b>${d}d</b>&nbsp;` : "";
+  document.querySelectorAll("[data-relogio]").forEach((el) => { el.innerHTML = `${dias}<b>${pad(h)}</b>:<b>${pad(m)}</b>:<b>${pad(x)}</b>`; });
 }
 aplicarPreco(); tick(); setInterval(tick, 1000);
 
